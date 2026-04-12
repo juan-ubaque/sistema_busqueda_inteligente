@@ -22,3 +22,26 @@ y = df['tiempo_min']
 
 # 4. Dividir datos
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# 5. Crear modelo
+modelo = DecisionTreeRegressor()
+modelo.fit(X_train, y_train)
+
+# 6. Evaluar
+predicciones = modelo.predict(X_test)
+error = mean_absolute_error(y_test, predicciones)
+
+print("Error promedio:", error)
+
+# 7. Predicción nueva
+nuevo = [[6, 2, 1, 9]]  # distancia, trafico, clima, hora
+resultado = modelo.predict(nuevo)
+
+print("Tiempo estimado:", resultado[0])
+
+
+
+
+plt.figure(figsize=(10,6))
+plot_tree(modelo, filled=True)
+plt.show()
